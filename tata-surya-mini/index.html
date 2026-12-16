@@ -16,7 +16,7 @@
 // VERTEX SHADER
 const vertexShaderSource = `#version 300 es
 
-  in vec3 aPosition;
+in vec3 aPosition;
 in vec3 aNormal;
 in vec2 aTexCoord;
 
@@ -42,7 +42,6 @@ void main() {
     vPosition = worldPosition.xyz;
 }
 `;
-
 
 // FRAGMENT SHADER
 const fragmentShaderSource = `#version 300 es
@@ -115,7 +114,6 @@ function createShader(gl, type, source) {
     return shader;
 }
 
-
 // FUNGSI MEMBUAT SHADER PROGRAM
 function createShaderProgram(gl) {
 
@@ -157,7 +155,6 @@ function createShaderProgram(gl) {
 
     return program;
 }
-
 
 // ==========================================
 // S2 - KAMERA, MATRIKS MVP & DEPTH TEST
@@ -306,17 +303,12 @@ function updateCamera(canvas, camera) {
     );
 }
 
-
 // FUNGSI MENGATUR DEPTH TEST
 function setupDepthTest(gl) {
-
     gl.enable(gl.DEPTH_TEST);
-
     gl.depthFunc(gl.LESS);
-
     gl.clearDepth(1.0);
 }
-
 
 // FUNGSI MENGIRIM MATRIKS KE SHADER
 function setCameraUniforms(gl, program, camera, modelMatrix) {
