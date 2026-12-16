@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080f1e">
+    <title>Mini Solar System | Computer Graphics Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="main-header">
+            <div>
+                <p class="eyebrow">ASTRONOMY SIMULATION</p>
+                <h1>Mini Solar System</h1>
+                <p class="subtitle">
+                    Interactive Solar System & Telescope Visualization
+                </p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-indicator"></span>
+                SYSTEM ONLINE
+            </div>
+        </header>
+
+        <section class="simulation-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Solar System Overview</h2>
+                    <p>Procedural planetary visualization</p>
+                </div>
+                <span class="panel-tag">LIVE VIEW</span>
+            </div>
+
+            <canvas id="solarCanvas" width="1000" height="650"></canvas>
+
+            <div class="planet-guide">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Planetary Guide</h2>
+                        <p>Eight recognized planets in our Solar System</p>
+                    </div>
+                    <span class="panel-tag">8 PLANETS</span>
+                </div>
+
+                <div class="information-grid">
+                    <div class="info-card">
+                        <span class="info-label">01 · INNER PLANET</span>
+                        <strong style="color:#a7a7ad;">Mercury</strong>
+                        <p class="planet-description">Smallest planet and closest to the Sun.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <span class="info-label">02 · INNER PLANET</span>
+                        <strong style="color:#e5b66e;">Venus</strong>
+                        <p class="planet-description">A hot planet with a dense atmosphere.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <span class="info-label">03 · INNER PLANET</span>
+                        <strong style="color:#4b9bea;">Earth</strong>
+                        <p class="planet-description">Our home planet, known for liquid water.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <span class="info-label">04 · INNER PLANET</span>
+                        <strong style="color:#d96b4c;">Mars</strong>
+                        <p class="planet-description">Known as the Red Planet.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <span class="info-label">05 · OUTER PLANET</span>
+                        <strong style="color:#d6a77d;">Jupiter</strong>
+                        <p class="planet-description">The largest planet in the Solar System.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <span class="info-label">06 · OUTER PLANET</span>
+                        <strong style="color:#e2c995;">Saturn</strong>
+                        <p class="planet-description">Recognized for its prominent ring system.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <span class="info-label">07 · OUTER PLANET</span>
+                        <strong style="color:#75cbd2;">Uranus</strong>
+                        <p class="planet-description">An ice giant with a blue-green appearance.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <span class="info-label">08 · OUTER PLANET</span>
+                        <strong style="color:#527fe9;">Neptune</strong>
+                        <p class="planet-description">A distant ice giant with a deep blue appearance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="telescope-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">OPTICAL OBSERVATORY</p>
+                    <h2>Telescope Observation</h2>
+                    <p>Framebuffer render output</p>
+                </div>
+                <span class="panel-tag">OBSERVATION MODE</span>
+            </div>
+
+            <div class="telescope-device">
+                <div class="telescope-toolbar">
+                    <div class="device-name">
+                        <span class="device-light"></span>
+                        TELESCOPE DISPLAY
+                    </div>
+
+                    <div class="device-status">
+                        <span class="status-indicator"></span>
+                        SIGNAL ACTIVE
+                    </div>
+                </div>
+
+                <div class="telescope-screen">
+                    <div class="screen-corner top-left"></div>
+                    <div class="screen-corner top-right"></div>
+                    <div class="screen-corner bottom-left"></div>
+                    <div class="screen-corner bottom-right"></div>
+
+                    <canvas
+                        id="telescopeCanvas"
+                        width="1000"
+                        height="650"
+                    ></canvas>
+
+                    <div class="screen-overlay">
+                        <span>OBSERVATION FEED</span>
+                        <span>WEBGL 2</span>
+                    </div>
+                </div>
+
+                <div class="telescope-footer">
+                    <div>
+                        <span class="footer-label">RENDER SOURCE</span>
+                        <strong>FRAMEBUFFER TEXTURE</strong>
+                    </div>
+
+                    <div>
+                        <span class="footer-label">DISPLAY MODE</span>
+                        <strong>REAL-TIME OUTPUT</strong>
+                    </div>
+
+                    <div>
+                        <span class="footer-label">RESOLUTION</span>
+                        <strong>1000 × 650</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="control-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Simulation Controls</h2>
+                    <p>Control planetary animation and viewing position</p>
+                </div>
+                <span class="panel-tag">INTERACTIVE</span>
+            </div>
+
+            <div class="controls">
+                <button id="pauseButton" type="button">
+                    Pause Animation
+                </button>
+
+                <button id="resumeButton" type="button">
+                    Resume Animation
+                </button>
+
+                <div class="speed-control">
+                    <label for="speedSlider">
+                        Animation Speed
+                    </label>
+
+                    <input
+                        type="range"
+                        id="speedSlider"
+                        min="0.2"
+                        max="3"
+                        step="0.1"
+                        value="1"
+                    >
+
+                    <span id="speedValue">1.0x</span>
+                </div>
+            </div>
+
+            <div class="interaction-guide">
+                <p><strong>VIEW CONTROLS</strong></p>
+                <p>Mouse drag: Rotate the viewing angle</p>
+                <p>Mouse wheel: Zoom in and out</p>
+                <p>+ / - : Adjust zoom level</p>
+                <p>R: Reset viewing position</p>
+            </div>
+        </section>
+
+        <section class="information-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>System Information</h2>
+                    <p>Simulation rendering information</p>
+                </div>
+                <span class="panel-tag">SYSTEM STATUS</span>
+            </div>
+
+            <div class="information-grid">
+                <div class="info-card">
+                    <span class="info-label">CELESTIAL BODIES</span>
+                    <strong>8 Planets</strong>
+                </div>
+
+                <div class="info-card">
+                    <span class="info-label">CENTRAL STAR</span>
+                    <strong>Sun</strong>
+                </div>
+
+                <div class="info-card">
+                    <span class="info-label">RENDERING</span>
+                    <strong>WebGL 2</strong>
+                </div>
+
+                <div class="info-card">
+                    <span class="info-label">FRAMEBUFFER</span>
+                    <strong>Active</strong>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Computer Graphics Project 2026</p>
+            <p>Mini Solar System Simulation</p>
+        </footer>
+    </main>
+
+    <script src="framebuffer.js"></script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+:root {
+    --bg-dark: #030611;
+    --bg-panel: rgba(12, 22, 43, 0.52);
+    --bg-card: rgba(255, 255, 255, 0.045);
+
+    --text-primary: #F1F5FF;
+    --text-secondary: #B9C9E8;
+    --text-accent: #8BB8FF;
+    --text-lavender: #B9A3FF;
+    --text-muted: #7185A8;
+
+    --planet-purple: #C4A7FF;
+    --resume-bg: #A9DDFB;
+    --resume-hover: #C4E9FF;
+    --resume-text: #193B5A;
+
+    --border-glass: rgba(160, 190, 255, 0.18);
+    --border-soft: rgba(170, 195, 255, 0.16);
+
+    --radius-panel: 18px;
+    --radius-card: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    min-height: 100vh;
+    padding: 35px 5%;
+    overflow-x: hidden;
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(61, 42, 135, 0.35),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 85% 35%,
+            rgba(20, 92, 160, 0.28),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 50% 85%,
+            rgba(85, 37, 130, 0.25),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #030611,
+            #080d20 45%,
+            #090719
+        );
+    background-attachment: fixed;
+    color: var(--text-secondary);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body::before {
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(1px 1px at 80px 120px, #a9caff, transparent),
+        radial-gradient(2px 2px at 150px 80px, #ffffff, transparent),
+        radial-gradient(1px 1px at 220px 180px, #d4c5ff, transparent),
+        radial-gradient(2px 2px at 300px 40px, #ffffff, transparent),
+        radial-gradient(1px 1px at 370px 150px, #9ecbff, transparent),
+        radial-gradient(2px 2px at 450px 90px, #ffffff, transparent),
+        radial-gradient(1px 1px at 520px 200px, #c5b5ff, transparent);
+    background-size: 550px 250px;
+    opacity: 0.65;
+}
+
+body::after {
+    inset: -20%;
+    background:
+        radial-gradient(
+            ellipse at 25% 35%,
+            rgba(83, 52, 180, 0.14),
+            transparent 30%
+        ),
+        radial-gradient(
+            ellipse at 70% 50%,
+            rgba(30, 115, 190, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 45% 80%,
+            rgba(130, 55, 170, 0.10),
+            transparent 30%
+        );
+    filter: blur(45px);
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.main-header h1 {
+    color: var(--text-primary);
+    font-size: clamp(30px, 4vw, 46px);
+    letter-spacing: -1px;
+    text-shadow: 0 0 22px rgba(139, 184, 255, 0.22);
+}
+
+.eyebrow {
+    margin-bottom: 10px;
+    color: var(--text-lavender);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+}
+
+.subtitle {
+    margin-top: 10px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 15px;
+    border: 1px solid rgba(80, 220, 160, 0.18);
+    border-radius: 30px;
+    background: rgba(60, 180, 130, 0.08);
+    color: #8DE5BE;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.status-indicator,
+.device-light {
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #48E5A0;
+    box-shadow: 0 0 12px #48E5A0;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+}
+
+.simulation-panel,
+.telescope-panel,
+.control-panel,
+.information-panel {
+    margin-bottom: 28px;
+    padding: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-panel);
+    background: var(--bg-panel);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(160, 190, 255, 0.10);
+}
+
+.panel-heading h2 {
+    color: var(--text-primary);
+    font-size: 19px;
+}
+
+.panel-heading p:not(.eyebrow) {
+    margin-top: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.panel-tag {
+    padding: 7px 12px;
+    border: 1px solid rgba(130, 180, 255, 0.25);
+    border-radius: 20px;
+    background: rgba(85, 145, 230, 0.12);
+    color: var(--text-accent);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+#solarCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(110, 150, 210, 0.25);
+    border-radius: 10px;
+    background: #030611;
+    box-shadow: 0 0 20px rgba(35, 90, 180, 0.12);
+}
+
+.telescope-device {
+    padding: 16px;
+    border: 1px solid rgba(125, 170, 255, 0.22);
+    border-radius: 14px;
+    background: rgba(8, 16, 34, 0.65);
+    box-shadow:
+        0 0 25px rgba(44, 104, 190, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.telescope-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 5px 15px;
+}
+
+.device-name,
+.device-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.3px;
+}
+
+.device-name {
+    color: var(--text-primary);
+}
+
+.device-status {
+    color: #8DE5BE;
+}
+
+.device-light {
+    width: 7px;
+    height: 7px;
+    background: #70B9FF;
+    box-shadow: 0 0 10px #70B9FF;
+}
+
+.telescope-screen {
+    position: relative;
+    overflow: hidden;
+    padding: 8px;
+    border: 1px solid rgba(120, 170, 255, 0.25);
+    border-radius: 9px;
+    background: #02050b;
+    box-shadow: 0 0 25px rgba(55, 125, 230, 0.12);
+}
+
+#telescopeCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.screen-overlay {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    left: 20px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    color: var(--text-accent);
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 8px #55AAFF;
+}
+
+.screen-corner {
+    position: absolute;
+    z-index: 2;
+    width: 17px;
+    height: 17px;
+    border-color: rgba(105, 190, 255, 0.8);
+    border-style: solid;
+    pointer-events: none;
+}
+
+.top-left {
+    top: 13px;
+    left: 13px;
+    border-width: 2px 0 0 2px;
+}
+
+.top-right {
+    top: 13px;
+    right: 13px;
+    border-width: 2px 2px 0 0;
+}
+
+.bottom-left {
+    bottom: 13px;
+    left: 13px;
+    border-width: 0 0 2px 2px;
+}
+
+.bottom-right {
+    right: 13px;
+    bottom: 13px;
+    border-width: 0 2px 2px 0;
+}
+
+.telescope-footer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 17px 5px 3px;
+}
+
+.telescope-footer div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.footer-label {
+    color: var(--text-muted);
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+.telescope-footer strong {
+    color: var(--text-accent);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+button {
+    padding: 12px 20px;
+    border: 1px solid rgba(91, 166, 255, 0.3);
+    border-radius: 8px;
+    background: #18365D;
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+button:hover {
+    background: #24528A;
+    box-shadow: 0 0 18px rgba(90, 150, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--text-accent);
+    outline-offset: 3px;
+}
+
+#resumeButton {
+    border-color: rgba(169, 221, 251, 0.65);
+    background: var(--resume-bg);
+    color: var(--resume-text);
+}
+
+#resumeButton:hover {
+    background: var(--resume-hover);
+    color: var(--resume-text);
+    box-shadow: 0 0 18px rgba(169, 221, 251, 0.3);
+}
+
+.speed-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.speed-control input {
+    width: 150px;
+    accent-color: #65B5FF;
+    cursor: pointer;
+}
+
+#speedValue {
+    min-width: 38px;
+    color: var(--text-accent);
+    font-weight: bold;
+}
+
+.information-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.info-card {
+    padding: 18px;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-card);
+    background: var(--bg-card);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 5px 18px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.info-card:hover {
+    background: rgba(105, 145, 220, 0.12);
+    border-color: rgba(145, 190, 255, 0.4);
+    transform: translateY(-3px);
+}
+
+.info-label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 1.2px;
+}
+
+.info-card strong {
+    color: var(--text-primary);
+    font-size: 19px;
+}
+
+.planet-guide {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(160, 190, 255, 0.16);
+}
+
+.planet-guide .information-grid {
+    margin-top: 15px;
+}
+
+.planet-guide .info-card {
+    min-height: 125px;
+}
+
+.planet-guide .info-card strong {
+    color: var(--planet-purple) !important;
+}
+
+.planet-description {
+    margin-top: 10px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.interaction-guide {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 20px;
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid rgba(150, 185, 255, 0.18);
+    border-radius: 10px;
+    background: rgba(100, 135, 200, 0.08);
+    color: var(--text-secondary);
+    font-size: 12px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.interaction-guide p:first-child {
+    grid-column: 1 / -1;
+    color: var(--text-accent);
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.interaction-guide strong {
+    color: var(--text-accent);
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 18px 0;
+    border-top: 1px solid rgba(110, 150, 210, 0.18);
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 25px 4%;
+    }
+
+    .main-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .simulation-panel,
+    .telescope-panel,
+    .control-panel,
+    .information-panel {
+        padding: 16px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    .information-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .telescope-device {
+        padding: 10px;
+    }
+
+    .telescope-footer {
+        grid-template-columns: 1fr;
+    }
+
+    .speed-control {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .speed-control input {
+        flex: 1;
+    }
+
+    .device-name,
+    .device-status {
+        font-size: 8px;
+    }
+
+    .interaction-guide {
+        grid-template-columns: 1fr;
+    }
+
+    .interaction-guide p:first-child {
+        grid-column: auto;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
