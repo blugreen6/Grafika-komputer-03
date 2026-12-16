@@ -372,6 +372,106 @@ function clearScene(gl) {
 // S5 - INTERAKSI KEYBOARD / MOUSE
 // ==========================================
 
+function setupControls(canvas, camera) {
+    // Hitung radius, yaw, dan pitch awal dari posisi camera.eye [0, 8, 20]
+    const dx = camera.eye[0] - camera.center[0];
+    const dy = camera.eye[1] - camera.center[1];
+    const dz = camera.eye[2] - camera.center[2];
+    const initialRadius = Math.hypot(dx, dy, dz);
+
+    const state = {
+        yaw: Math.atan2(dx, dz),
+        pitch: Math.asin(dy / initialRadius),
+        radius: initialRadius,
+        isDragging: false,
+        lastX: 0,
+        lastY: 0,
+        isPaused: false,
+        focusTarget: 0 // 0 = Matahari, 1 = Planet 1, dst.
+    };
+
+    // Mengubah koordinat bola (radius, yaw, pitch) menjadi posisi kartesius camera.eye
+    function applyOrbit() {
+        const maxPitch = Math.PI / 2 - 0.05; // Cegah kamera terbalik di kutub atas/bawah
+        state.pitch = Math.max(-maxPitch, Math.min(maxPitch, state.pitch));
+        state.radius = Math.max(4.0, Math.min(80.0, state.radius));
+
+        camera.eye[0] = camera.center[0] + state.radius * Math.cos(state.pitch) * Math.sin(state.yaw);
+        camera.eye[1] = camera.center[1] + state.radius * Math.sin(state.pitch);
+        camera.eye[2] = camera.center[2] + state.radius * Math.cos(state.pitch) * Math.cos(state.yaw);
+
+        updateCamera(canvas, camera);
+    }
+
+    // Interaksi Mouse: Klik & geser untuk orbit kamera
+    canvas.addEventListener("mousedown", (e) => {
+        state.isDragging = true;
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+    });
+
+    window.addEventListener("mouseup", () => {
+        state.isDragging = false;
+    });
+
+    window.addEventListener("mousemove", (e) => {
+        if (!state.isDragging) return;
+        const deltaX = e.clientX - state.lastX;
+        const deltaY = e.clientY - state.lastY;
+
+        state.yaw -= deltaX * 0.007;
+        state.pitch += deltaY * 0.007;
+
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+        applyOrbit();
+    });
+
+    // Interaksi Mouse: Scroll wheel untuk zoom in / zoom out
+    canvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        state.radius += e.deltaY * 0.015;
+        applyOrbit();
+    }, { passive: false });
+
+    // Interaksi Keyboard: Panah/WASD untuk orbit & zoom, Spasi pause, R reset
+    window.addEventListener("keydown", (e) => {
+        const key = e.key.toLowerCase();
+        const stepAngle = 0.06;
+
+        if (key === "arrowleft" || key === "a") state.yaw -= stepAngle;
+        if (key === "arrowright" || key === "d") state.yaw += stepAngle;
+        if (key === "arrowup" || key === "w") state.pitch += stepAngle;
+        if (key === "arrowdown" || key === "s") state.pitch -= stepAngle;
+        if (key === "+" || key === "=") state.radius -= 1.5;
+        if (key === "-" || key === "_") state.radius += 1.5;
+
+        if (key === " ") {
+            e.preventDefault();
+            state.isPaused = !state.isPaused; // Jeda/lanjutkan revolusi planet
+        }
+
+        if (key === "r") {
+            // Reset kamera ke posisi semula
+            state.yaw = Math.atan2(dx, dz);
+            state.pitch = Math.asin(dy / initialRadius);
+            state.radius = initialRadius;
+            state.focusTarget = 0;
+            camera.center = [0, 0, 0];
+        }
+
+        // Mengganti fokus kamera ke Matahari (0) atau Planet (1, 2)
+        if (key === "0") state.focusTarget = 0;
+        if (key === "1") state.focusTarget = 1;
+        if (key === "2") state.focusTarget = 2;
+
+        applyOrbit();
+    });
+
+    // Expose helper agar loop render bisa memperbarui orbit jika target bergerak
+    state.updateOrbit = applyOrbit;
+    return state;
+}
 
 // ==========================================
 // MAIN SCENE - TATA SURYA
